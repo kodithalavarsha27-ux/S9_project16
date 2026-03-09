@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  transition: background 1s ease;
+  font-family: sans-serif;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  transition: background 1.2s ease;
+  perspective: 1200px;
+}
+
+/* ================= THEMES ================= */
+
+.dark {
+  background: radial-gradient(circle at center, #111, #000);
+}
+
+.neon {
+  background: linear-gradient(120deg,#000428,#004e92,#00c6ff);
+}
+
+.pastel {
+  background: linear-gradient(135deg,#ffdde1,#ee9ca7,#ffd6e0);
+}
+
+.sunset {
+  background: linear-gradient(135deg,#ff512f,#dd2476,#ff9966);
+}
+
+.cyber {
+  background: linear-gradient(135deg,#0f0c29,#302b63,#24243e,#0ff);
+}
+
+/* ================= IMAGE BASE ================= */
+
+.floating-image {
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  object-fit: cover;
+
+  transition: transform 0.6s ease,
+              box-shadow 0.6s ease,
+              filter 0.6s ease;
+
+  animation:
+    floatY 8s ease-in-out infinite alternate,
+    floatX 12s ease-in-out infinite alternate,
+    spin 25s linear infinite,
+    zoomPulse 6s ease-in-out infinite;
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.4);
+
+  filter: saturate(1.2) contrast(1.1);
+}
+
+/* ================= FLOATING ANIMATIONS ================= */
+
+@keyframes floatY {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-80px); }
+}
+
+@keyframes floatX {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(60px); }
+}
+
+@keyframes zoomPulse {
+  0%,100% { scale: 1; }
+  50% { scale: 1.25; }
+}
+
+@keyframes spin {
+  0% { rotate: 0deg; }
+  100% { rotate: 360deg; }
+}
+
+/* ================= SHAPES ================= */
+
+.rounded {
+  border-radius: 30px;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.blob {
+  border-radius: 55% 35% 60% 40% / 40% 60% 30% 50%;
+}
+
+.glass {
+  border-radius: 30px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ================= HOVER EFFECT ================= */
+
+.floating-image:hover {
+
+  transform:
+    scale(1.6)
+    rotate(15deg)
+    translateY(-20px);
+
+  box-shadow:
+    0 0 30px rgba(255,255,255,0.9),
+    0 0 80px rgba(255,255,255,0.5);
+
+  filter:
+    brightness(1.3)
+    saturate(1.4);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+  .floating-image {
+    width: 150px;
+    height: 150px;
+  }
+
+}
